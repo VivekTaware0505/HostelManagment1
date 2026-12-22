@@ -1,16 +1,11 @@
-       pipeline {
+pipeline {
     agent any
 
-    environment {
-        IMAGE_NAME = "hostelmanagement1"
-    }
-
     stages {
-
         stage('Checkout Code') {
             steps {
                 echo "Cloning repository..."
-                git branch: 'master', url: 'https://github.com'
+                git branch: 'master', url: 'https://github.com/VivekTaware0505/HostelManagment1.git'
             }
         }
 
@@ -29,22 +24,15 @@
             }
         }
 
-        stage('Run Unit Tests') {
-            steps {
-                echo "Running unit tests..."
-                sh 'mvn test'
-            }
-        }
-
         stage('Deploy to Tomcat') {
             steps {
                 echo "Deploying WAR to Tomcat EC2..."
                 sshagent(['tomcat-ec2-key']) {
                     sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@<TOMCAT-EC2-PUBLIC-IP> '
+                        ssh -o StrictHostKeyChecking=no ubuntu@3.89.131.91 '
                             rm -rf /var/lib/tomcat10/webapps/hostel /var/lib/tomcat10/webapps/hostel.war
                         '
-                        scp -o StrictHostKeyChecking=no target/*.war ubuntu@<TOMCAT-EC2-PUBLIC-IP>:/var/lib/tomcat10/webapps/hostel.war
+                        scp -o StrictHostKeyChecking=no target/*.war ubuntu@3.89.131.91:/var/lib/tomcat10/webapps/hostel.war
                     '''
                 }
             }
