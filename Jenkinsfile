@@ -1,4 +1,4 @@
-pipeline {
+       pipeline {
     agent any
 
     environment {
@@ -10,7 +10,7 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 echo "Cloning repository..."
-                checkout scm
+                git branch: 'master', url: 'https://github.com'
             }
         }
 
@@ -36,14 +36,19 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Deploy to Tomcat') {
             steps {
-                echo "Building Docker image..."
-                sh 'docker build -t ${IMAGE_NAME}:latest .'
+                echo "Deploying WAR to Tomcat EC2..."
+                sshagent(['tomcat-ec2-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no ubuntu@<TOMCAT-EC2-PUBLIC-IP> '
+                            rm -rf /var/lib/tomcat10/webapps/hostel /var/lib/tomcat10/webapps/hostel.war
+                        '
+                        scp -o StrictHostKeyChecking=no target/*.war ubuntu@<TOMCAT-EC2-PUBLIC-IP>:/var/lib/tomcat10/webapps/hostel.war
+                    '''
+                }
             }
         }
-
-     
     }
 
     post {
