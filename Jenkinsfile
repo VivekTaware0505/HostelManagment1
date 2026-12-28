@@ -29,7 +29,7 @@ pipeline {
                 echo "Deploying WAR to Tomcat EC2..."
                 sshagent(['tomcat-ec2-key']) {
                     sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@3.89.131.91 '
+                        ssh -o StrictHostKeyChecking=no ubuntu@18.204.21.193 '
                             rm -rf /var/lib/tomcat10/webapps/hostel /var/lib/tomcat10/webapps/hostel.war
                         '
                         scp -o StrictHostKeyChecking=no target/*.war ubuntu@3.89.131.91:/var/lib/tomcat10/webapps/hostel.war
