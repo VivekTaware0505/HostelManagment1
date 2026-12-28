@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout Code') {
+        stage('Checkout Codeeee') {
             steps {
                 echo "Cloning repository..."
                 git branch: 'master', url: 'https://github.com/VivekTaware0505/HostelManagment1.git'
