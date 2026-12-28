@@ -31,7 +31,7 @@ pipeline {
 
     post {
         success {
-            echo 'Build Successful!!!! WAR file generated.'
+            echo 'Build Successful!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! WAR file generated.'
         }
         failure {
             echo 'Build Failed! Check Console Output.'
